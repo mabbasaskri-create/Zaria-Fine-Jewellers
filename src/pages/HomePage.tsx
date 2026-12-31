@@ -218,12 +218,16 @@ export function HomePage() {
                       className="cat-card__image"
                     />
                     <span className="cat-card__shade" aria-hidden="true" />
+                    <span className="cat-card__frame" aria-hidden="true" />
+                    <span className="cat-card__index" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    {!loading && count > 0 ? (
+                      <span className="cat-card__count">
+                        {count} {count === 1 ? 'piece' : 'pieces'}
+                      </span>
+                    ) : null}
                     <span className="cat-card__content">
-                      {!loading && count > 0 ? (
-                        <span className="cat-card__count">
-                          {count} {count === 1 ? 'piece' : 'pieces'}
-                        </span>
-                      ) : null}
                       <span className="cat-card__title">{info.title}</span>
                       <span className="cat-card__blurb">{info.blurb}</span>
                       <span className="cat-card__cta">

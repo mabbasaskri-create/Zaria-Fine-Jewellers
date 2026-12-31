@@ -257,26 +257,47 @@
 
 /* ---------- Home: category mosaic ---------- */
 
+.categories-preview {
+  background: var(--cream);
+}
+
 .cat-mosaic {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.8rem, 1.6vw, 1.4rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.4rem);
 }
 
 .cat-card-wrap {
-  grid-column: span 2;
+  grid-column: span 4;
   display: flex;
 }
 
-.cat-card-wrap--necklaces,
+.cat-card-wrap--necklaces {
+  grid-column: span 7;
+  order: 1;
+}
+
 .cat-card-wrap--bridal-sets {
-  grid-column: span 3;
+  grid-column: span 5;
+  order: 2;
 }
 
 .cat-card-wrap--rings,
 .cat-card-wrap--earrings,
 .cat-card-wrap--bracelets-bangles {
-  grid-column: span 2;
+  grid-column: span 4;
+}
+
+.cat-card-wrap--rings {
+  order: 3;
+}
+
+.cat-card-wrap--earrings {
+  order: 4;
+}
+
+.cat-card-wrap--bracelets-bangles {
+  order: 5;
 }
 
 .cat-card {
@@ -284,7 +305,7 @@
   display: flex;
   align-items: flex-end;
   width: 100%;
-  min-height: 340px;
+  min-height: 310px;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--ink);
@@ -292,7 +313,7 @@
 
 .cat-card-wrap--necklaces .cat-card,
 .cat-card-wrap--bridal-sets .cat-card {
-  min-height: 420px;
+  min-height: 430px;
 }
 
 .cat-card__image {
@@ -301,74 +322,127 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s var(--ease);
+  transition: transform 0.9s var(--ease), filter 0.6s var(--ease);
 }
 
 .cat-card:hover .cat-card__image {
-  transform: scale(1.06);
+  transform: scale(1.07);
+  filter: brightness(1.04);
 }
 
 .cat-card__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 12, 10, 0.88) 0%, rgba(13, 12, 10, 0.22) 55%, rgba(13, 12, 10, 0.08) 100%);
-  transition: background 0.4s var(--ease);
+  background: linear-gradient(
+    to top,
+    rgba(13, 12, 10, 0.9) 0%,
+    rgba(13, 12, 10, 0.45) 42%,
+    rgba(13, 12, 10, 0.12) 100%
+  );
+  transition: background 0.5s var(--ease);
 }
 
 .cat-card:hover .cat-card__shade {
-  background: linear-gradient(to top, rgba(13, 12, 10, 0.92) 0%, rgba(13, 12, 10, 0.36) 55%, rgba(13, 12, 10, 0.14) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(13, 12, 10, 0.92) 0%,
+    rgba(13, 12, 10, 0.52) 45%,
+    rgba(13, 12, 10, 0.18) 100%
+  );
+}
+
+.cat-card__frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  border: 1px solid rgba(228, 200, 143, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), inset 0.45s var(--ease);
+}
+
+.cat-card:hover .cat-card__frame {
+  inset: 16px;
+  opacity: 1;
+}
+
+.cat-card__index {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(228, 200, 143, 0.72);
+}
+
+.cat-card__count {
+  position: absolute;
+  top: 1.45rem;
+  right: 1.5rem;
+  z-index: 2;
+  padding: 0.35rem 0.7rem;
+  background: rgba(13, 12, 10, 0.42);
+  border: 1px solid rgba(228, 200, 143, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
 }
 
 .cat-card__content {
   position: relative;
-  z-index: 1;
-  padding: clamp(1.3rem, 3vw, 2rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
   color: var(--ivory);
 }
 
 .cat-card__title {
+  display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
   font-weight: 500;
+  line-height: 1.08;
   color: var(--ivory);
-  margin: 0.3rem 0 0.4rem;
+  margin: 0 0 0.45rem;
 }
 
 .cat-card__blurb {
-  font-size: 0.86rem;
-  line-height: 1.65;
-  color: rgba(250, 247, 242, 0.72);
-  max-width: 34ch;
-}
-
-.cat-card__count {
   display: block;
-  margin-top: 0.75rem;
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(250, 247, 242, 0.74);
+  max-width: 34ch;
 }
 
 .cat-card__cta {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 0.9rem;
-  font-size: 0.68rem;
+  margin-top: 1rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ivory);
-  border-bottom: 1px solid rgba(228, 200, 143, 0.6);
-  padding-bottom: 0.2rem;
-  transition: color 0.2s var(--ease), gap 0.2s var(--ease);
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(228, 200, 143, 0.5);
+  transition: gap 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .cat-card:hover .cat-card__cta {
-  color: var(--gold-soft);
-  gap: 0.75rem;
+  color: var(--ivory);
+  border-color: var(--ivory);
+  gap: 0.85rem;
 }
 
 /* ---------- Home: story / bridal / testimonials ---------- */
@@ -3534,6 +3608,13 @@
   .cat-card-wrap--earrings,
   .cat-card-wrap--bracelets-bangles {
     grid-column: span 1;
+    order: 0;
+  }
+
+  .cat-card,
+  .cat-card-wrap--necklaces .cat-card,
+  .cat-card-wrap--bridal-sets .cat-card {
+    min-height: 300px;
   }
 
   .testimonial-grid,
